@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MODELITYCS - Pre-vetted Technical Infrastructure</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Paleta refinada - Azul y Verde Bosque Oscuro */
+            --primary-dark: #0f2638;        /* Azul marino muy oscuro */
+            --primary: #1a3f5a;             /* Azul profundo */
+            --primary-light: #2a5a7f;       /* Azul medio */
+            --accent: #3a7fa8;              /* Azul accent */
+            --accent-light: #5aa3c8;        /* Azul claro */
+            --green-dark: #1b4a3f;          /* Verde bosque oscuro */
+            --green-light: #2d7a5f;         /* Verde bosque claro */
+            --text-primary: #f5f5f5;        /* Texto claro */
+            --text-secondary: #b8c5d6;      /* Texto gris azulado */
+            --text-light: #8a9aaf;          /* Texto más claro */
+            --border-light: #2a4a5f;        /* Borde oscuro */
+            --bg-dark: #0d1f2d;             /* Fondo muy oscuro */
+            --bg-medium: #132d3f;           /* Fondo oscuro medio */
+            --bg-card: #1a3a4f;             /* Fondo tarjetas */
+            --white: #ffffff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--primary-dark) 50%, var(--green-dark) 100%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ========== HEADER ========== */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: linear-gradient(135deg, rgba(15, 38, 56, 0.95) 0%, rgba(27, 74, 63, 0.95) 100%);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-light);
+            padding: 1rem 0;
+        }
+
+        .header-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .logo-image {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .logo-text {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent-light);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .logo:hover {
+            opacity: 0.8;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-light);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-light);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile menu toggle */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--accent-light);
+            transition: all 0.3s ease;
+        }
+
+        /* ========== HERO - SOLO IMAGEN ========== */
+        .hero {
+            width: 100%;
+            height: 100vh;
+            background-image: url('https://cdn.prod.website-files.com/68b2e31313e3300e22143120/69342613c7048c189e366c4e_Baner_embluemodelitycs.JPG');
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            display: block;
+            position: relative;
+            min-height: 600px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(15, 38, 56, 0.2) 0%, rgba(27, 74, 63, 0.2) 100%);
+            pointer-events: none;
+        }
+
+        /* ========== CONTENIDO GENERAL ========== */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-nav {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--green-dark) 100%);
+            color: var(--accent-light);
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            color: var(--accent-light);
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        /* ========== MODELITYCS EDGE (INTRO) ========== */
+        .content-section {
+            background: linear-gradient(135deg, var(--bg-card) 0%, var(--primary-dark) 100%);
+            border-radius: 8px;
+            padding: 3.5rem;
+            border: 1px solid var(--border-light);
+            margin-bottom: 3rem;
+        }
+
+        .content-section h3 {
+            font-size: 1.8rem;
+            color: var(--accent-light);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .content-section p {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.9;
+            margin-bottom: 1.3rem;
+            font-weight: 400;
+        }
+
+        .content-section p strong {
+            color: var(--accent-light);
+            font-weight: 600;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: var(--accent-light);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-light);
+        }
+
+        /* ========== HIGHLIGHTS (Technical Coordination + On-Demand) ========== */
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .highlight-card {
+            background: linear-gradient(135deg, var(--green-dark) 0%, var(--primary) 100%);
+            padding: 2.2rem;
+            border-radius: 8px;
+            border: 1px solid var(--accent);
+        }
+
+        .highlight-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .highlight-card h4 {
+            font-size: 1.2rem;
+            color: var(--accent-light);
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+
+        .highlight-card p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* ========== TEAM ========== */
+        .team-section-container {
+            margin-top: 2rem;
+        }
+
+        .team-category {
+            margin-bottom: 3rem;
+        }
+
+        .team-category-title {
+            font-size: 1.3rem;
+            color: var(--accent-light);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .team-member {
+            background: linear-gradient(135deg, var(--bg-card) 0%, var(--primary-dark) 100%);
+            border-radius: 6px;
+            border: 1px solid var(--border-light);
+            overflow: hidden;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .team-member:hover {
+            border-color: var(--accent);
+            box-shadow: 0 8px 20px rgba(58, 127, 168, 0.25);
+            transform: translateY(-3px);
+        }
+
+        .member-image {
+            width: 100%;
+            height: 320px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .member-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+        }
+
+        .member-info {
+            padding: 1.3rem;
+        }
+
+        .member-name {
+            font-size: 1rem;
+            color: var(--accent-light);
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .member-role {
+            font-size: 0.8rem;
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            margin-bottom: 0.6rem;
+        }
+
+        .member-bio {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* ========== CORE STRENGTHS ========== */
+        .strengths-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .strength-card {
+            background: linear-gradient(135deg, var(--bg-card) 0%, var(--primary-dark) 100%);
+            padding: 2.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-light);
+            transition: all 0.4s ease;
+        }
+
+        .strength-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 12px 30px rgba(58, 127, 168, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .strength-number {
+            font-size: 2.8rem;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .strength-card h3 {
+            font-size: 1.4rem;
+            color: var(--accent-light);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .strength-card p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* ========== SERVICES ========== */
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-item {
+            background: linear-gradient(135deg, var(--green-dark) 0%, var(--primary) 100%);
+            padding: 2.8rem;
+            border-radius: 8px;
+            border: 2px solid var(--accent);
+            transition: all 0.4s ease;
+        }
+
+        .service-item:hover {
+            box-shadow: 0 12px 30px rgba(58, 127, 168, 0.3);
+            transform: translateY(-4px);
+        }
+
+        .service-focus-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--bg-dark);
+            padding: 0.4rem 1rem;
+            border-radius: 25px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 1rem;
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-item h3 {
+            font-size: 1.5rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .service-item p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* ========== PROJECTS PLACEHOLDER ========== */
+        .projects-placeholder {
+            background: linear-gradient(135deg, var(--bg-card) 0%, var(--primary-dark) 100%);
+            border-radius: 8px;
+            padding: 3rem;
+            border: 1px dashed var(--border-light);
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .projects-placeholder p {
+            font-size: 1rem;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        /* PROJECTS PORTFOLIO */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            background: linear-gradient(135deg, var(--bg-card) 0%, var(--primary-dark) 100%);
+            border-radius: 12px;
+            border: 1px solid var(--border-light);
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 20px 50px rgba(58, 127, 168, 0.3);
+            transform: translateY(-8px);
+        }
+
+        .project-header {
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border-bottom: 2px solid var(--accent-light);
+        }
+
+        .project-header h3 {
+            font-size: 1.8rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .project-meta {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .project-category {
+            display: inline-block;
+            background: var(--accent-light);
+            color: var(--primary);
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .project-stat {
+            color: var(--white);
+            font-size: 0.95rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .project-showcase {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(26, 63, 90, 0.5) 0%, rgba(15, 38, 56, 0.5) 100%);
+        }
+
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            grid-template-rows: auto auto;
+            gap: 1rem;
+        }
+
+        .showcase-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid var(--border-light);
+            transition: all 0.4s ease;
+        }
+
+        .showcase-image:hover {
+            border-color: var(--accent);
+            box-shadow: 0 8px 16px rgba(58, 127, 168, 0.2);
+        }
+
+        .showcase-image.large {
+            grid-column: 1 / 2;
+            grid-row: 1 / 3;
+            height: 300px;
+        }
+
+        .project-content {
+            padding: 2.5rem;
+        }
+
+        .project-section {
+            margin-bottom: 2rem;
+        }
+
+        .project-section h4 {
+            font-size: 1.2rem;
+            color: var(--accent-light);
+            margin-bottom: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .project-section p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 0.5rem;
+        }
+
+        .discipline-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .discipline-list li {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .discipline-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent-light);
+            font-weight: 700;
+        }
+
+        .project-deliverables {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .deliverable-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--green-dark) 0%, var(--primary) 100%);
+            color: var(--accent-light);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            border: 1px solid var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: linear-gradient(135deg, rgba(15, 38, 56, 0.98) 0%, rgba(27, 74, 63, 0.98) 100%);
+                flex-direction: column;
+                gap: 0;
+                padding: 1rem 0;
+                border-top: 1px solid var(--border-light);
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-link {
+                padding: 1rem 2rem;
+                border-bottom: 1px solid var(--border-light);
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .showcase-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .showcase-image.large {
+                grid-column: 1;
+                grid-row: auto;
+                height: 250px;
+            }
+
+            .project-meta {
+                flex-direction: column;
+            }
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--green-dark) 100%);
+            color: var(--text-primary);
+            padding: 3rem 2rem;
+            margin-top: 3rem;
+            border-top: 1px solid var(--border-light);
+        }
+
+        footer .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 0.95rem;
+            opacity: 0.85;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .section {
+                padding: 3rem 1.5rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .content-section {
+                padding: 2rem 1.5rem;
+            }
+
+            .team-grid {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+                gap: 1rem;
+            }
+
+            .member-image {
+                height: 180px;
+            }
+
+            .services-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header class="header">
+    <div class="header-container">
+        <a href="#" class="logo">
+            <img loading="lazy" decoding="async" src="images/favicon.ico" alt="MODELITYCS Logo" class="logo-image">
+            <span class="logo-text">MODELITYCS</span>
+        </a>
+        
+        <nav>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#edge" class="nav-link">Who We Are</a></li>
+                <li><a href="#team" class="nav-link">Our Team</a></li>
+                <li><a href="#strengths" class="nav-link">Core Strengths</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+            </ul>
+            
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- ========== HERO - SOLO IMAGEN ========== -->
+<section class="hero"></section>
+
+<!-- ========== 1. THE MODELITYCS EDGE ========== -->
+<section id="edge" class="section">
+    <div class="section-header">
+        <div class="section-nav">01. The Modelitycs Edge</div>
+        <h2>Who We Are</h2>
+        <p>Strategic partnership embedded in your project workflows</p>
+    </div>
+
+    <div class="content-section">
+        <h3>The Modelitycs Edge</h3>
+        <p>We provide a <strong>pre-vetted technical infrastructure</strong> that is ready to operate as a high-performance extension of your firm. We don't just offer support—we deploy a managed ecosystem of expertise aligned with your operational pace and professional standards.</p>
+        <p>Modelitycs operates not as a vendor, but as a <strong>strategic partner deeply embedded</strong> in your project workflows. We don't just provide capacity. We provide <strong>architectural certainty.</strong></p>
+        <p>Our team brings 25+ years of combined infrastructure leadership, translated into disciplined technical execution that meets American standards without compromise. We've engineered a workflow that lets firms tap into specialized, senior-level talent without the overhead of traditional hiring.</p>
+        <div class="tagline">Remote by Design, LATAM by Strategy</div>
+    </div>
+
+    <div class="highlights-grid">
+        <div class="highlight-card">
+            <div class="highlight-icon">🔧</div>
+            <h4>Technical Coordination</h4>
+            <p>Specialized design support integrated seamlessly into your workflow. Every project coordinated with absolute rigor, eliminating field errors and protecting financial viability.</p>
+        </div>
+        <div class="highlight-card">
+            <div class="highlight-icon">⚙️</div>
+            <h4>On-Demand Extension</h4>
+            <p>Scale your team without fixed overhead. We operate as a seamless technical extension—producing verifiable deliverables. You lead. We execute with precision and accountability.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ========== 2. OUR TEAM ========== -->
+<section id="team" class="section">
+    <div class="section-header">
+        <div class="section-nav">02. Our Team</div>
+        <h2>Leadership & Expertise</h2>
+        <p>Experienced leaders with combined expertise across complex infrastructure, architectural delivery, and technical operations</p>
+    </div>
+
+    <div class="team-section-container">
+        <!-- FOUNDERS -->
+        <div class="team-category">
+            <div class="team-category-title">Founders</div>
+            <div class="team-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); max-width: 600px; margin: 0 auto;">
+                <div class="team-member">
+                    <div class="member-image" style="height: 180px;">
+                        <img loading="lazy" decoding="async" src="https://cdn.prod.website-files.com/68b2e31313e3300e22143120/695011f698bfb74bf6c26cdf_ceo_thelandeur_auction_florida_usa.JPG" alt="Francisco Valencia">
+                    </div>
+                    <div class="member-info">
+                        <div class="member-name">Francisco Valencia</div>
+                        <div class="member-role">CEO & Founder</div>
+                        <div class="member-bio">25+ years in civil infrastructure. Former manager of Matecaña International Airport and Aguas de Pereira. Lawyer and tech entrepreneur with binational operations expertise.</div>
+                    </div>
+                </div>
+
+                <div class="team-member">
+                    <div class="member-image" style="height: 180px;">
+                        <img loading="lazy" decoding="async" src="https://cdn.prod.website-files.com/68b2e31313e3300e22143120/69653fd0135f0cc5f4b9fab3_Mauricio_Velasquez_Modelitycs.jpeg" alt="Mauricio Velasquez">
+                    </div>
+                    <div class="member-info">
+                        <div class="member-name">Mauricio Velasquez</div>
+                        <div class="member-role">Technical Director</div>
+                        <div class="member-bio">22+ years in civil engineering. Expertise in residential and commercial project delivery. Strategic operations and infrastructure management leadership.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CORE TEAM -->
+        <div class="team-category">
+            <div class="team-category-title">Core Team</div>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-image">
+                        <img loading="lazy" decoding="async" src="https://cdn.prod.website-files.com/68b2e31313e3300e22143120/69653fd065f6a5598653a392_Felipe_Cuartas_Modelitycs.jpeg" alt="Felipe Cuartas">
+                    </div>
+                    <div class="member-info">
+                        <div class="member-name">Felipe Cuartas</div>
+                        <div class="member-role">Head of Architecture & BIM</div>
+                        <div class="member-bio">BIM specialist with deep healthcare infrastructure and master planning expertise. AI-integrated architectural solutions.</div>
+                    </div>
+                </div>
+
+                <div class="team-member">
+                    <div class="member-image">
+                        <img loading="lazy" decoding="async" src="https://cdn.prod.website-files.com/68b2e31313e3300e22143120/69653fd04149bb714e2081fd_milton_hurtado_modelitycs.jpeg" alt="Milton Hurtado">
+                    </div>
+                    <div class="member-info">
+                        <div class="member-name">Milton Hurtado</div>
+                        <div class="member-role">Senior Architect</div>
+                        <div class="member-bio">10+ years in commercial and residential architecture. Advanced BIM coordination and technical detailing expertise.</div>
+                    </div>
+                </div>
+
+                <div class="team-member">
+                    <div class="member-image">
+                        <img loading="lazy" decoding="async" src="https://cdn.prod.website-files.com/68b2e31313e3300e22143120/696543b787893fc33ccc49aa_Jose_Fernando_Guapacha_Modelitycs.png" alt="Jose Guapacha">
+                    </div>
+                    <div class="member-info">
+                        <div class="member-name">Jose Guapacha</div>
+                        <div class="member-role">Constructor Architect</div>
+                        <div class="member-bio">Comprehensive construction and project operations expertise. Financial management and delivery leadership across complex developments.</div>
+                    </div>
+                </div>
+
+                <div class="team-member">
+                    <div class="member-image">
+                        <img loading="lazy" decoding="async" src="https://cdn.prod.website-files.com/68b2e31313e3300e22143120/696548bfe840915907fdd3c2_meliza_modelitycs.png" alt="Meliza">
+                    </div>
+                    <div class="member-info">
+                        <div class="member-name">Meliza</div>
+                        <div class="member-role">Development Business Partner</div>
+                        <div class="member-bio">20+ years in luxury hospitality and real estate. Licensed Florida Realtor with strategic partnerships in high-end development.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== 3. OUR CORE STRENGTHS ========== -->
+<section id="strengths" class="section">
+    <div class="section-header">
+        <div class="section-nav">03. Our Core Strengths</div>
+        <h2>Operational Pillars</h2>
+        <p>A managed ecosystem built on excellence, strategic alignment, and uncompromising standards</p>
+    </div>
+
+    <div class="strengths-grid">
+        <div class="strength-card">
+            <div class="strength-number">01</div>
+            <h3>Curated Readiness</h3>
+            <p>Our technical hub is already assembled and tested. We eliminate onboarding friction by providing a ready-to-deploy workforce under senior engineering oversight. You have a fully operational team from day one.</p>
+        </div>
+
+        <div class="strength-card">
+            <div class="strength-number">02</div>
+            <h3>Adaptive Integration</h3>
+            <p>We evaluate and integrate new workstreams based on your project needs. If your project requires specialized technical competence, we vet, test, and incorporate it with the same rigor we apply to everything.</p>
+        </div>
+
+        <div class="strength-card">
+            <div class="strength-number">03</div>
+            <h3>U.S. Accountability</h3>
+            <p>All operations are managed through our Houston-based headquarters. Legal certainty, seamless communication, and local responsibility. You work with a US entity. No intermediaries, no surprises.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ========== 4. OUR SERVICES ========== -->
+<section id="services" class="section">
+    <div class="section-header">
+        <div class="section-nav">04. Our Services</div>
+        <h2>Core Competencies</h2>
+        <p>Two specialized disciplines refined through dozens of complex projects. Always available.</p>
+    </div>
+
+    <div class="services-container">
+        <!-- BIM - FOCUS -->
+        <div class="service-item">
+            <div class="service-focus-badge">Core Focus</div>
+            <div class="service-icon">📐</div>
+            <h3>BIM Planning & Coordination</h3>
+            <p>Integrated workflow from conceptual coordination through clash detection and permit-ready documentation. Architectural, structural, and MEP models coordinated under disciplined BIM methodology. Weekly coordination cycles with integrated quality assurance ensuring collision-free environments.</p>
+        </div>
+
+        <!-- 3D RENDERS - FOCUS -->
+        <div class="service-item">
+            <div class="service-focus-badge">Core Focus</div>
+            <div class="service-icon">🎬</div>
+            <h3>3D Modeling & Renders</h3>
+            <p>High-fidelity photorealistic renderings and cinematic 3D narratives. Design intent translated into immersive visualizations designed to accelerate stakeholder engagement and approval cycles. From early concepts to marketing-ready cinematic assets.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ========== 5. OUR PROJECTS ========== -->
+<section id="projects" class="section">
+    <div class="section-header">
+        <div class="section-nav">05. Our Projects</div>
+        <h2>Portfolio of Excellence</h2>
+        <p>A showcase of specialized work demonstrating technical maturity and operational excellence</p>
+    </div>
+
+    <div class="projects-grid">
+        <!-- PROJECT 1: COLIVING -->
+        <div class="project-card">
+            <div class="project-header">
+                <h3>Coliving Complex</h3>
+                <div class="project-meta">
+                    <span class="project-category">Hospitality</span>
+                    <span class="project-stat">6,470 m² | 11 Floors</span>
+                </div>
+            </div>
+
+            <div class="project-showcase">
+                <div class="showcase-grid">
+                    <img loading="lazy" decoding="async" src="images/Documentación - Plantas.png" alt="Coliving Isometric" class="showcase-image large">
+                    <img loading="lazy" decoding="async" src="images/Modelo federado.png" alt="Architectural Model" class="showcase-image">
+                    <img loading="lazy" decoding="async" src="images/Modelo Linkeado.png" alt="Structural Coordination" class="showcase-image">
+                </div>
+            </div>
+
+            <div class="project-content">
+                <div class="project-section">
+                    <h4>Project Overview</h4>
+                    <p>A complex mixed-use hospitality development featuring 11 independent floors across a unified architectural composition. The project demonstrates advanced BIM coordination across multiple structural systems operating as a single integrated design.</p>
+                </div>
+
+                <div class="project-section">
+                    <h4>BIM Disciplines</h4>
+                    <ul class="discipline-list">
+                        <li><strong>Architecture:</strong> Complete design development and documentation</li>
+                        <li><strong>Structural Engineering:</strong> Dual independent structural systems with unified integration</li>
+                        <li><strong>MEP Systems:</strong> Complete mechanical, electrical, and plumbing coordination</li>
+                    </ul>
+                </div>
+
+                <div class="project-section">
+                    <h4>Technical Challenge</h4>
+                    <p>The primary complexity involved coordinating two buildings with independent structural systems that function as a cohesive single project. This required precision modeling, clash detection, and seamless data export to the construction team for execution. Every interface between the two structures was modeled with architectural certainty.</p>
+                </div>
+
+                <div class="project-deliverables">
+                    <span class="deliverable-tag">BIM Coordination</span>
+                    <span class="deliverable-tag">3D Renders</span>
+                    <span class="deliverable-tag">Technical Documentation</span>
+                    <span class="deliverable-tag">Clash Detection</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROJECT 2: CABLE STATION -->
+        <div class="project-card">
+            <div class="project-header">
+                <h3>Aerial Cable System Station</h3>
+                <div class="project-meta">
+                    <span class="project-category">Infrastructure</span>
+                    <span class="project-stat">Pereira, Colombia</span>
+                </div>
+            </div>
+
+            <div class="project-showcase">
+                <div class="showcase-grid">
+                    <img loading="lazy" decoding="async" src="images/main_station_general isometric.png" alt="Cable Station Isometric" class="showcase-image large">
+                    <img loading="lazy" decoding="async" src="images/Estacio principal - Seccion.png" alt="Station Section" class="showcase-image">
+                    <img loading="lazy" decoding="async" src="images/despiece_aerealcable.png" alt="Cable Details" class="showcase-image">
+                </div>
+            </div>
+
+            <div class="project-content">
+                <div class="project-section">
+                    <h3>Project Overview</h3>
+                    <p>Complete design and modeling of an aerial cable transportation station—a critical infrastructure project. The station was modeled with comprehensive detail to identify interference points, coordinate technical systems, and generate construction-ready documentation for field execution.</p>
+                </div>
+
+                <div class="project-section">
+                    <h4>Scope of Work</h4>
+                    <ul class="discipline-list">
+                        <li><strong>Complete Station Design:</strong> Full architectural and structural modeling</li>
+                        <li><strong>Interference Detection:</strong> Comprehensive clash analysis across all systems</li>
+                        <li><strong>Technical Data Export:</strong> Precise information extraction for construction execution</li>
+                        <li><strong>System Integration:</strong> Mechanical, electrical, and safety systems modeled</li>
+                    </ul>
+                </div>
+
+                <div class="project-section">
+                    <h4>Engineering Rigor</h4>
+                    <p>This project exemplifies our capacity to work on specialized infrastructure where precision is non-negotiable. Every component of the station was modeled to ensure constructability. The BIM model served as the single source of truth, eliminating field surprises and enabling seamless coordination between design, engineering, and construction teams.</p>
+                </div>
+
+                <div class="project-deliverables">
+                    <span class="deliverable-tag">Infrastructure BIM</span>
+                    <span class="deliverable-tag">Complete Modeling</span>
+                    <span class="deliverable-tag">Interference Analysis</span>
+                    <span class="deliverable-tag">Construction Documentation</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROJECT 3: BUS TERMINAL CARTAGO -->
+        <div class="project-card">
+            <div class="project-header">
+                <h3>Cartago Bus Terminal: Logistic Efficiency and Technical Rigor</h3>
+                <div class="project-meta">
+                    <span class="project-category">Transportation Infrastructure</span>
+                    <span class="project-stat">33,000 m² | Cartago, Valle del Cauca</span>
+                </div>
+            </div>
+
+            <div class="project-showcase">
+                <div class="showcase-grid">
+                    <img loading="lazy" decoding="async" src="images/Terminal-autobuses-moderna-panoramica.png" alt="Bus Terminal Panoramic View" class="showcase-image large">
+                    <img loading="lazy" decoding="async" src="images/Fachada-noroeste-terminal-de-transporte-scaled.jpg" alt="Terminal Northwest Facade" class="showcase-image">
+                    <img loading="lazy" decoding="async" src="images/zona-comercial-terminal-transportes.png" alt="Commercial Zone" class="showcase-image">
+                </div>
+            </div>
+
+            <div class="project-content">
+                <div class="project-section">
+                    <h4>Project Overview</h4>
+                    <p>This project represents a strategic intervention in the transportation infrastructure of Valle del Cauca, where technical functionality and digital coordination integrate to optimize regional operations. With a total area of 33,000 m², the proposal resolves the complexity of massive flows through a design that prioritizes circulation clarity and spatial profitability.</p>
+                </div>
+
+                <div class="project-section">
+                    <h4>Key Components</h4>
+                    <ul class="discipline-list">
+                        <li><strong>Logistic and Commercial Platform (3,000 m²):</strong> An architectural core designed under spatial efficiency criteria, where the commercial zone acts not only as a passenger service but as a viable economic engine for the project.</li>
+                        <li><strong>Maneuvering Yard (30,000 m²):</strong> A large-scale engineering solution that guarantees optimal turning radii and frictionless heavy traffic management, minimizing vehicle operation times.</li>
+                    </ul>
+                </div>
+
+                <div class="project-section">
+                    <h4>Added Value in Development</h4>
+                    <p>The design execution was not limited to functional aesthetics. BIM coordination and modeling of architecture and structure enabled total integration from the design phase, eliminating technical conflicts before on-site execution. This methodological approach ensures a significant reduction in construction performance times and superior budgetary precision, aligning with high-level project management standards.</p>
+                </div>
+
+                <div class="project-section">
+                    <h4>Urban Impact</h4>
+                    <p>Located in Cartago, the terminal positions itself as a cutting-edge transportation facility that not only satisfies a logistical need but also hierarchizes the urban environment through sober, modern, and performance-oriented architecture.</p>
+                </div>
+
+                <div class="project-deliverables">
+                    <span class="deliverable-tag">BIM Architecture</span>
+                    <span class="deliverable-tag">BIM Structure</span>
+                    <span class="deliverable-tag">Infrastructure Design</span>
+                    <span class="deliverable-tag">Technical Coordination</span>
+                    <span class="deliverable-tag">3D Visualization</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+    <div class="container">
+        <p><strong>MODELITYCS</strong></p>
+        <p style="margin-top: 0.8rem; opacity: 0.85;">Remote by Design, LATAM by Strategy. USA-based company with technical operations in Latin America.</p>
+        <p style="margin-top: 1.5rem; font-size: 0.9rem; opacity: 0.7;">© 2025 MODELITYCS. All rights reserved. Architecture & 3D Modeling for Demanding Projects.</p>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    
+    menuToggle.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+    });
+    
+    // Close menu when clicking on a link
+    const navLinks = document.querySelectorAll('.nav-link');
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            navMenu.classList.remove('active');
+        });
+    });
+    
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!menuToggle.contains(e.target) && !navMenu.contains(e.target)) {
+            navMenu.classList.remove('active');
+        }
+    });
+</script>
+
+</body>
+</html>
